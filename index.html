@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Autoferia by Lorenzo · Tu próximo vehículo, con experiencia 0 km</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --verde:       #078B65;
+    --verde-deep:  #035C46;
+    --azul:        #155C9A;
+    --noche:       #0B1F35;
+    --grafito:     #151A1F;
+    --acero:       #6B747D;
+    --showroom:    #F4F6F8;
+    --ambar:       #FFB000;
+    --line:        rgba(11,31,53,0.08);
+    --line-strong: rgba(11,31,53,0.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;scroll-behavior:smooth}
+  body{
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--noche);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
+  .mono{font-family:'Barlow Condensed', sans-serif; letter-spacing:.04em}
+  .display{font-family:'Montserrat', sans-serif; font-weight:800; letter-spacing:-0.02em}
+  .italic-brand{font-family:'Montserrat', sans-serif; font-style:italic; font-weight:800; letter-spacing:-0.03em}
+  ::selection{background:var(--verde); color:#fff}
+  /* Hide scrollbars but allow scroll */
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{-ms-overflow-style:none; scrollbar-width:none}
+
+  /* ──── GLOBAL SMOOTH SCROLL ──── */
+  html { scroll-behavior: smooth; }
+
+  /* ──── CUSTOM SCROLLBAR ──── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #F4F6F8; }
+  ::-webkit-scrollbar-thumb { background: #155C9A; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #078B65; }
+
+  /* ──── MARQUEE KEYFRAME ──── */
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ──── REVEAL UTILITY ──── */
+  .reveal-init {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  /* Desktop defaults for hero */
+  .hero-viewer { right: -5%; top: 5%; width: 70%; height: 90%; }
+  .hero-viewer.animating { right: 15%; }
+
+  /* ──── RESPONSIVE ──── */
+  /* Tablet down */
+  @media (max-width: 1080px){
+    .hero-grid, .pillars-grid, .fin-grid, .cta-grid { grid-template-columns: 1fr !important; gap: 56px !important; }
+    .cats-grid, .stock-grid, .testi-grid, .sucs-grid, .footer-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .nav-links { display: none !important; }
+    .nav-mobile-toggle { display: inline-flex !important; }
+    .nav-row { padding: 14px 20px !important; }
+    .top-bar-row { padding: 8px 20px !important; gap: 12px !important; }
+    .top-bar-left { gap: 12px !important; font-size: 11px !important; }
+    .top-bar-right { gap: 12px !important; }
+    .top-bar-right .hide-md { display: none !important; }
+    .section-pad { padding-left: 24px !important; padding-right: 24px !important; padding-top: 80px !important; padding-bottom: 80px !important; }
+    .hero-section { padding-bottom: 64px !important; }
+    .hero-search-grid { grid-template-columns: 1fr 1fr !important; }
+    .hero-search-grid .search-btn { grid-column: span 2 !important; }
+    .floating-spec { display: none !important; }
+    .header-row { flex-wrap: wrap !important; gap: 16px !important; }
+    .filter-pills { 
+      flex-wrap: nowrap !important; 
+      overflow-x: auto !important; 
+      max-width: 100%; 
+      padding-bottom: 4px !important;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 16px !important;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .cta-card { padding: 48px 32px !important; border-radius: 24px !important; }
+    .pillar-cards { grid-template-columns: 1fr !important; }
+    
+    /* Hero fixes for tablet */
+    .hero-viewer {
+      width: 100% !important; height: 50% !important;
+      right: 0 !important; top: auto !important; bottom: 0 !important;
+    }
+    .hero-viewer.animating { bottom: 25% !important; right: 0 !important; }
+    .hero-text-wrap {
+      padding-top: 8vh !important;
+      justify-content: flex-start !important;
+      height: 50% !important;
+    }
+    .spec-1 { top: -5% !important; left: 0% !important; transform: scale(0.85) !important; transform-origin: top left !important; }
+    .spec-2 { bottom: 5% !important; right: 0% !important; transform: scale(0.85) !important; transform-origin: bottom right !important; }
+  }
+
+  /* Mobile */
+  @media (max-width: 720px){
+    .cats-grid, .stock-grid, .testi-grid, .sucs-grid, .footer-grid { grid-template-columns: 1fr !important; }
+    .hero-search-grid { grid-template-columns: 1fr !important; }
+    .hero-search-grid .search-btn { grid-column: span 1 !important; }
+    .top-bar { display: none !important; }
+    .stat-row { gap: 20px !important; }
+    .stat-row > div { flex: 1 0 40% !important; }
+    .metric-row { gap: 18px !important; }
+    .hero-h1 { font-size: clamp(40px, 11vw, 56px) !important; }
+    .section-h2 { font-size: clamp(30px, 7vw, 44px) !important; }
+    .fab-btn { width: 54px !important; height: 54px !important; right: 16px !important; bottom: 16px !important; }
+    .wa-panel { right: 12px !important; left: 12px !important; width: auto !important; bottom: 80px !important; }
+    .footer-bottom { flex-direction: column !important; align-items: flex-start !important; }
+    .nav-cta-text { display: none !important; }
+    .marquee-label { display: none !important; }
+    .pretitle-promo { display: none !important; }
+    .footer-pad { padding-top: 56px !important; }
+    .footer-cols-block { padding-bottom: 40px !important; gap: 32px !important; }
+    .car-card-grid { grid-template-columns: 1fr !important; }
+    
+    /* Hero fixes for mobile */
+    .hero-viewer { 
+      width: 140% !important; 
+      height: 45% !important; 
+      right: -20% !important; 
+      top: auto !important;
+      bottom: 5% !important; 
+      opacity: 1 !important;
+      filter: none !important; 
+    }
+    .hero-viewer.animating { bottom: 25% !important; right: -20% !important; }
+    .hero-text-wrap { 
+      padding-top: 2vh !important; 
+      padding-bottom: 0 !important;
+      justify-content: flex-start !important; 
+      height: 50% !important;
+      flex: none !important;
+      z-index: 5 !important;
+    }
+    .hero-section { min-height: 100vh !important; justify-content: flex-start !important; }
+    .spec-1, .spec-2 { display: none !important; }
+  }
+  
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="components/ScrollHooks.jsx"></script>
+<script type="text/babel" src="components/Nav.jsx"></script>
+<script type="text/babel" src="components/BaicViewer360.jsx"></script>
+<script type="text/babel" src="components/Hero.jsx"></script>
+<script type="text/babel" src="components/Marquee.jsx"></script>
+<script type="text/babel" src="components/ShowcaseGallery.jsx"></script>
+<script type="text/babel" src="components/Categories.jsx"></script>
+<script type="text/babel" src="components/Stock.jsx"></script>
+<script type="text/babel" src="components/Pillars.jsx"></script>
+<script type="text/babel" src="components/Financiacion.jsx"></script>
+<script type="text/babel" src="components/Testimonios.jsx"></script>
+<script type="text/babel" src="components/Sucursales.jsx"></script>
+<script type="text/babel" src="components/CTA.jsx"></script>
+<script type="text/babel" src="components/Footer.jsx"></script>
+<script type="text/babel" src="components/WhatsAppFab.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
